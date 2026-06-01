@@ -1,0 +1,17 @@
+<?php
+require_once 'includes/conexion.php';
+
+$usuario = "luis";
+$clave = "122333"; 
+
+$clave_segura = password_hash($clave, PASSWORD_DEFAULT);
+
+$sql = "INSERT INTO administradores (usuario, clave) VALUES ('$usuario', '$clave_segura')";
+
+if ($conn->query($sql) === TRUE) {
+    echo "<h1>Administrador creado exitosamente.</h1>";
+    echo "<p>Usuario: <b>$usuario</b></p>";
+} else {
+    echo "Error: " . $conn->error;
+}
+?>
